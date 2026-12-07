@@ -8,6 +8,7 @@ typedef struct {
     int id;
     char name[64];
     char email[64];
+    //User permissionBy;
 } User;
 
 typedef struct {
@@ -19,7 +20,7 @@ typedef struct {
 
 void showusers(const User users[], int count);
 void showfiles(const File files[], int count);
-void openfile(const User users[], int user_count,
+void openfileinfo(const User users[], int user_count, 
               const File files[], int file_count);
 
 #endif
