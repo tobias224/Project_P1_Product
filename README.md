@@ -4,6 +4,8 @@
 Compile and run:
 
 ```sh
-gcc -std=c11 -Wall -Wextra -Wpedantic main.c structdata.c -o main
+gcc main.c structdata.c -o main
+
+run
 ./main
 ```
