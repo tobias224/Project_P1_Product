@@ -3,25 +3,24 @@
 int main(void)
 {
     // Hardcoded users
-    User users[MAX_USERS] = {
+    User users[USERS_lENGTH] = {
         {1, "ole Larsen"},
         {2, "Anna Hansen"},
         {3, "Peter Jensen"}
     };
 
-    // Hardcoded filer: {id, navn, owner_id, {adgang for user 1, 2, 3}}
-    File files[MAX_FILES] = {
-        {1, "budget.xlsx",  1, {1, 1, 0}},
-        {2, "secret.docx",  1, {1, 0, 0}},
-        {3, "photo.png",    2, {0, 1, 1}}
+    // Hardcoded file
+    File files[]= {
+        {1, "budget2026.xlsx",  1, {1, 1, 0}},
+        {2, "futureinvestments.xlsx", 2, {1, 1, 0}}
     };
 
     AuditLog log[MAX_LOG];
     int logcount = 0;
-    int choice = 0;
+    int choice = 0; 
 
     do {
-        printf("\n1: Try to open a file\n2: See auditlog\n0: Exit\nChoice: ");
+        printf("\n1: open a file\n2: See auditlog\n0: Exit\nChoice: ");
         if (scanf("%d", &choice) != 1) {
             printf("Invalid input.\n");
             while (getchar() != '\n');   // rydder input
@@ -31,7 +30,7 @@ int main(void)
 
         switch (choice) {
             case 1:
-                tryaccess(users, files, log, &logcount);
+                openfile(users, files, log, &logcount);
                 break;
             case 2:
                 showauditlog(log, logcount, users, files);

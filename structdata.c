@@ -4,8 +4,8 @@
 #include <stdio.h>
 #include <string.h>
 
-#define MAX_USERS 3
-#define MAX_FILES 4
+#define USERS_lENGTH 5
+#define FILES_lENGTH 5
 #define MAX_LOG   50
 
 typedef struct {
@@ -18,7 +18,7 @@ typedef struct {
     int id;
     char name[64];
     int owner_id;                  
-    int has_access[MAX_USERS];     // 1 = har adgang, 0 = ingen adgang (index = user id - 1)
+    int has_access[USERS_lENGTH];     // 1 = har adgang, 0 = ingen adgang (index = user id - 1)
 } File;
 
 typedef struct {
@@ -29,7 +29,7 @@ typedef struct {
 
 void showusers(User users[], int count);
 void showfiles(File files[], int count);
-void tryaccess(User users[], File files[], AuditLog log[], int *logcount);
+void openfile(User users[], File files[]);
 void showauditlog(AuditLog log[], int logcount, User users[], File files[]);
 
 #endif

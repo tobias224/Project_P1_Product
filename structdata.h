@@ -15,21 +15,21 @@ void showfiles(File files[], int count)
     }
 }
 
-void tryaccess(User users[], File files[], AuditLog log[], int *logcount)
+void openfile(User users[], File files[])
 {
     int user_id, file_id;
 
     printf("Users:\n");
-    showusers(users, MAX_USERS);
+    showusers(users, USERS_lENGTH);
     printf("Choose user id: ");
     scanf("%d", &user_id);
 
     printf("Files:\n");
-    showfiles(files, MAX_FILES);
+    showfiles(files, USERS_lENGTH);
     printf("Choose file id: ");
     scanf("%d", &file_id);
 
-    if (user_id < 1 || user_id > MAX_USERS || file_id < 1 || file_id > MAX_FILES) {
+    if (user_id < 1 || user_id > USERS_lENGTH || file_id < 1 || file_id > USERS_lENGTH) {
         printf("Invalid id.\n");
         return;
     }
@@ -41,14 +41,6 @@ void tryaccess(User users[], File files[], AuditLog log[], int *logcount)
     } else {
         printf("ACCESS DENIED\n");
     }
-
-    // Gem i auditlog
-    if (*logcount < MAX_LOG) {
-        log[*logcount].user_id = user_id;
-        log[*logcount].file_id = file_id;
-        log[*logcount].allowed = allowed;
-        (*logcount)++;
-    }
 }
 
 void showauditlog(AuditLog log[], int logcount, User users[], File files[])
@@ -56,12 +48,5 @@ void showauditlog(AuditLog log[], int logcount, User users[], File files[])
     if (logcount == 0) {
         printf("Auditlog is empty.\n");
         return;
-    }
-
-    for (int i = 0; i < logcount; i++) {
-        printf("%s tried to open %s -> %s\n",
-               users[log[i].user_id - 1].name,
-               files[log[i].file_id - 1].name,
-               log[i].allowed ? "GRANTED" : "DENIED");
     }
 }
