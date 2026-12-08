@@ -9,7 +9,10 @@ static void chooseUser(int choice, User users[], int user_count,
 {
     switch (choice) {
             case 1:
-                openfileinfo(users, user_count, files, file_count);
+               showusers(users, user_count); 
+                break;
+            case 2:
+                showfiles(files, file_count); 
                 break;
             case 0:
                 printf("Exit\n");
@@ -23,14 +26,14 @@ static void chooseUser(int choice, User users[], int user_count,
 int main(void)
 {
     User users[USER_COUNT] = {
-        {1, "Ole Larsen", ""},
-        {2, "Anna Hansen", ""},
-        {3, "Peter Jensen", ""}
+        {1, "Ole Larsen", "", EDITOR},
+        {2, "Anna Hansen", "", VIEWER},
+        {3, "Peter Jensen", "", VIEWER}
     };
 
     File files[FILE_COUNT] = {
-        {1, "budget2026.xlsx", 1, {1, 1, 0, 0, 0}},
-        {2, "futureinvestments.xlsx", 2, {1, 1, 0, 0, 0}}
+        {1, "budget2026.xlsx", 1, 2},
+        {2, "future investments.xlsx", 2, 2}
     };
 
     int choice = 0;
@@ -38,7 +41,7 @@ int main(void)
     do {
         printf("\n 1: choose user\n 0: Exit\n Choice: ");
 
-        if (scanf("%d", &choice) != 1) {
+        if (scanf("%d", &choice) < 0) {
             printf("Invalid input.\n");
         }
 
