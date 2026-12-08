@@ -3,7 +3,7 @@
 
 
 // show hardcoded users
-static void showusers(const User users[], int count)
+void showusers(const User users[], int count)
 {
     for (int i = 0; i < count; i++) {
         printf("%d: %s\n", users[i].id, users[i].name);
@@ -11,7 +11,7 @@ static void showusers(const User users[], int count)
 }
 
 // show hardcoded files
-static void showfiles(const File files[], int count)
+void showfiles(const File files[], int count)
 {
     for (int i = 0; i < count; i++) {
         printf("%d: %s\n", files[i].id, files[i].name);
@@ -32,8 +32,7 @@ void showuser(const User users[], int user_count, int user_id)
 }
 
 // opening file log. users permission to the file and theres permissions.
-// void openfileinfo(const User users[], int user_count,
-//                   const File files[], int file_count)
+// void openfileinfo(User users[], int user_count, File files[], int file_count)
 // {
 //     int user_id;
 //     int file_id;
