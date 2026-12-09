@@ -1,0 +1,5 @@
+
+
+
+Gem output i en fil
+Du kan bruge fopen(), fprintf() og fclose().

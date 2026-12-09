@@ -1,30 +1,82 @@
 #include <stdio.h>
-#include "structdata.h" 
+#include "structdata.h"
 
-int main(void){
 
-    
-    int choice = 0;
-    
-    do {
-        printf("make a choise:\n 1: to create a link\n 2 to see auditlog\n 0 to exit: ");
-        if (scanf("%d", &choice) != 1) {
-            printf("invalid answer, it need to be between 1-2 or 0 to exit.\n");
-        }
+static void userschoice(int user_id, const User users[], int user_count,
+                        File file)
+{
+    int choice;
 
-        switch (choice) {
+    printf("\nFile: %s\n", file.name);
+    printf("1: Show file\n");
+    printf("2: Show your permission\n");
+    printf("3: Show users with access and permissions\n");
+    printf("Choice: ");
+    scanf("%d", &choice);
+
+    switch (choice) {
             case 1:
-                //Createlink();
+                printf("File ID: %d\n", file.id);
+                printf("File name: %s\n", file.name);
+                printf("Owner ID: %d\n", file.owner_id);
                 break;
             case 2:
-                //fileauditlog();
+                showuserpermission(users, user_count, user_id);
                 break;
-            case 0:
-            printf("exit\n");
-                break;   
+            case 3:
+                showusers(users, user_count);
+                break;
+            default:
+                printf("Choose 1, 2 or 3.\n");
+                break;
         }
+}
+
+static void selecteduser(User user, const User users[], int user_count,
+                         File file)
+{
+    printf("Selected user: %s\n", user.name);
+    printf("1: Open the shared file\n");
+    printf("Choice: ");
+
+    int choice;
+    scanf("%d", &choice);
+
+    switch (choice) {
+        case 1:
+            userschoice(user.id, users, user_count, file);
+            break;
+        default:
+            printf("Choose 1.\n");
+            break;
+    }
+}
+
+int main(void)
+{
+        User users[USERS_LENGTH] = {
+            {1, "Tobias Schultz", "", EDITOR},
+            {2, "emil", "", VIEWER}
+        };
+
+    File file = {2, "future investments.xlsx", 1};
+
+    int choice = -1;
+
+    do {
+        printf("\nUsers with access:\n");
+
+        showusers(users,USERS_LENGTH);
+
+        printf("Choose user ID (0 to exit): ");
+        scanf("%d", &choice);
+
+        if (choice != 0) {
+            User user = getuser(users, USERS_LENGTH, choice);
+            selecteduser(user, users, USERS_LENGTH, file);
+        }
+
     } while (choice != 0);
 
     return 0;
 }
-
