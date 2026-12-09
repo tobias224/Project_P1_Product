@@ -8,6 +8,8 @@ typedef enum {
     EDITOR
 } Permission;
 
+ 
+
 typedef struct {
     int id;
     char name[64];
@@ -22,7 +24,7 @@ typedef struct {
     int owner_id;
 } File;
 
-void showusers(const User users[], int count);
+void showusers(const User users[], int user_count);
 User getuser(const User users[], int user_count, int user_id);
 //void showfiles(const File files[], int count);
 void showuserpermission(const User users[], int user_count, int user_id);

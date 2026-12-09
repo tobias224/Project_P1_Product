@@ -3,9 +3,9 @@
 
 
 // show hardcoded users
-void showusers(const User users[], int count)
+void showusers(const User users[], int user_count)
 {
-    for (int i = 0; i < count; i++) {
+    for (int i = 0; i < user_count; i++) {
         printf("%d: %s (%s)\n", users[i].id, users[i].name,
                users[i].permission == EDITOR ? "Editor" : "Viewer");
     }

@@ -55,8 +55,8 @@ static void selecteduser(User user, const User users[], int user_count,
 int main(void)
 {
         User users[USERS_LENGTH] = {
-            {1, "Ole Larsen", "", EDITOR},
-            {2, "Anna Hansen", "", VIEWER}
+            {1, "Tobias Schultz", "", EDITOR},
+            {2, "emil", "", VIEWER}
         };
 
     File file = {2, "future investments.xlsx", 1};
