@@ -5,14 +5,16 @@
 static void userschoice(const User users[], int user_count, File file)
 {
     int choice;
+    do
+    {
+        printf("\nFile: %s\n", file.name);
+        printf("1: Show file\n");
+        printf("2: Show users with access and permissions\n");
+        printf("Choice: ");
+        scanf("%d", &choice);
 
-    printf("\nFile: %s\n", file.name);
-    printf("1: Show file\n");
-    printf("2: Show users with access and permissions\n");
-    printf("Choice: ");
-    scanf("%d", &choice);
-
-    switch (choice) {
+        switch (choice) 
+        {
             case 1:
                 printf("File ID: %d\n", file.id);
                 printf("File name: %s\n", file.name);
@@ -25,6 +27,8 @@ static void userschoice(const User users[], int user_count, File file)
                 printf("Choose 1 or 2.\n");
                 break;
         }
+
+    } while (choice != 0);
 }
 
 static void selecteduser(User user, const User users[], int user_count,
@@ -66,7 +70,7 @@ int main(void)
             {3, "Emil Stokholm", "", VIEWER},
             {4, "Dharshika Christopher","", EDITOR}
         };
-    const int user_count = 2;
+    const int user_count = 4;
 
     File file = {2, "future investments.xlsx", 1};
 
