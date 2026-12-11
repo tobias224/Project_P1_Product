@@ -61,9 +61,10 @@ static void selecteduser(User user, const User users[], int user_count,
 int main(void)
 {
         User users[USERS_LENGTH] = {
-            {1, "Tobias Schultz", "", EDITOR},
-            {2, "emil", "", VIEWER}
-
+            {1,"Mads Lindegaard", "", OWNER},
+            {2, "Tobias Schultz", "", EDITOR},
+            {3, "Emil Stokholm", "", VIEWER},
+            {4, "Dharshika Christopher","", EDITOR}
         };
     const int user_count = 2;
 
