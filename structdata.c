@@ -2,38 +2,24 @@
 #include "structdata.h"
 
 
+static const char *permissionName(Permission permission)
+{
+    switch (permission) {
+        case OWNER:  return "OWNER";
+        case EDITOR: return "EDITOR";
+        case VIEWER: return "VIEWER";
+        default:     return "UNKNOWN";
+    }
+}
+
 // show hardcoded users
 void showusers(const User users[], int user_count)
 {
     for (int i = 0; i < user_count; i++) {
-        printf("%d: %s (%s)\n", users[i].id, users[i].name,
-               users[i].permission == EDITOR ? "Editor" : "Viewer");
+        printf("%d: %s: %s\n", users[i].id, users[i].name,
+               permissionName(users[i].permission));
     }
 }
-
-// show hardcoded files
-// void showfiles(const File files[], int count)
-// {
-//     for (int i = 0; i < count; i++) {
-//         printf("%d: %s\n", files[i].id, files[i].name);
-//     }
-// }
-
-void showuserpermission(const User users[], int user_count, int user_id)
-{
-    for (int i = 0; i < user_count; i++) {
-        if (users[i].id == user_id) {
-            printf("Your permission: %s\n",
-                   users[i].permission == EDITOR ? "Editor" : "Viewer");
-            return;
-        }
-    }
-
-    printf("No permission assigned.\n");
-}
-
-
-// shows a user by id
 
 void showuser(const User users[], int user_count, int user_id)
 {
@@ -58,6 +44,37 @@ User getuser(const User users[], int user_count, int user_id)
     User not_found = {.id = -1};
     return not_found;
 }
+
+//-----------------ADDUSER
+
+
+
+//-----------TIME
+
+
+// show hardcoded files
+// void showfiles(const File files[], int count)
+// {
+//     for (int i = 0; i < count; i++) {
+//         printf("%d: %s\n", files[i].id, files[i].name);
+//     }
+// }
+
+// void showPermission(const User users[], int user_count, int user_id)
+// {
+//     for (int i = 0; i < user_count; i++) {
+//         if (users[i].id == user_id) {
+
+//             printf("user: %s",users[i].permission,"-  permission", users[i].permission);
+
+//         }
+//     }
+
+//     printf("No permission assigned.\n");
+
+// }
+
+// shows a user by id
 
 
 // opening file log. users permission to the file and theres permissions.

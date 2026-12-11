@@ -2,15 +2,13 @@
 #include "structdata.h"
 
 
-static void userschoice(int user_id, const User users[], int user_count,
-                        File file)
+static void userschoice(const User users[], int user_count, File file)
 {
     int choice;
 
     printf("\nFile: %s\n", file.name);
     printf("1: Show file\n");
-    printf("2: Show your permission\n");
-    printf("3: Show users with access and permissions\n");
+    printf("2: Show users with access and permissions\n");
     printf("Choice: ");
     scanf("%d", &choice);
 
@@ -21,13 +19,10 @@ static void userschoice(int user_id, const User users[], int user_count,
                 printf("Owner ID: %d\n", file.owner_id);
                 break;
             case 2:
-                showuserpermission(users, user_count, user_id);
-                break;
-            case 3:
                 showusers(users, user_count);
                 break;
             default:
-                printf("Choose 1, 2 or 3.\n");
+                printf("Choose 1 or 2.\n");
                 break;
         }
 }
@@ -35,29 +30,42 @@ static void userschoice(int user_id, const User users[], int user_count,
 static void selecteduser(User user, const User users[], int user_count,
                          File file)
 {
-    printf("Selected user: %s\n", user.name);
-    printf("1: Open the shared file\n");
-    printf("Choice: ");
-
     int choice;
-    scanf("%d", &choice);
 
-    switch (choice) {
-        case 1:
-            userschoice(user.id, users, user_count, file);
-            break;
-        default:
-            printf("Choose 1.\n");
-            break;
-    }
+    do {
+        printf("Selected user: %s\n", user.name);
+        printf("1: Open the shared file\n");
+        printf("0: Back to user list\n");
+        printf("Choice: ");
+
+        if (scanf("%d", &choice) != 1) {
+            return;
+        }
+
+        switch (choice) {
+            case 1:
+                userschoice(users, user_count, file);
+                break;
+            case 2: 
+                // her skal adduser kaldet være
+            case 0:
+                break;
+            default:
+                printf("Choose 1 or 0.\n");
+                break;
+        }
+    } while (choice != 0);
 }
+
 
 int main(void)
 {
         User users[USERS_LENGTH] = {
             {1, "Tobias Schultz", "", EDITOR},
             {2, "emil", "", VIEWER}
+
         };
+    const int user_count = 2;
 
     File file = {2, "future investments.xlsx", 1};
 
@@ -66,16 +74,24 @@ int main(void)
     do {
         printf("\nUsers with access:\n");
 
-        showusers(users,USERS_LENGTH);
+        showusers(users, user_count);
 
         printf("Choose user ID (0 to exit): ");
         scanf("%d", &choice);
 
-        if (choice != 0) {
-            User user = getuser(users, USERS_LENGTH, choice);
-            selecteduser(user, users, USERS_LENGTH, file);
-        }
+        if (choice != 0) 
+        {
+            User user = getuser(users, user_count, choice);
 
+            if (user.id == -1) {
+
+                printf("No user found with ID %d.\n", choice);
+
+            } else 
+            { 
+                selecteduser(user, users, user_count, file);
+            }
+        }
     } while (choice != 0);
 
     return 0;
