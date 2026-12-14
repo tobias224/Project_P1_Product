@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <string.h>
 #include "structdata.h"
-
 static void userschoice(const User users[], int user_count, File file)
 {
     int choice;
@@ -13,11 +12,12 @@ static void userschoice(const User users[], int user_count, File file)
         printf("3: Show who granted access\n");
         printf("0: Back\n");
         printf("Choice: ");
+
         if (scanf("%d", &choice) != 1) {
             return;
         }
 
-        switch (choice) 
+        switch (choice)
         {
             case 1:
                 printf("File ID: %d\n", file.id);
@@ -46,11 +46,15 @@ static void selecteduser(User user, User users[], int *user_count,
     int choice;
 
     do {
-        printf("Selected user: %s\n", user.email);
+        printf("\nSelected user: %s\n", user.email);
         printf("1: Open the shared file\n");
-        if (user.permission == OWNER || user.permission == EDITOR) {
-            printf("2: Add a user with viewer access\n");
+
+        // kun for editor og owner
+        if (user.permission == OWNER || user.permission == EDITOR)
+        {
+            printf("2: Add a user\n");
         }
+
         printf("0: Back to user list\n");
         printf("Choice: ");
 
@@ -70,19 +74,34 @@ static void selecteduser(User user, User users[], int *user_count,
                 }
 
                 char email[250];
+                int PermissionChoice;
+
                 do {
                     printf("Enter email to add user: ");
-
-                    if (scanf("%s", email) != 1) {
+                    if (scanf("%249s", email) != 1) {
                         return;
                     }
-                    if (strchr(email, '@') == NULL) { // strchr - fra string.h biblotek. Den søger efter et bestem tegn i en string/char.
+
+                    if (strchr(email, '@') == NULL) {
                         printf("Email must contain '@'. Try again.\n");
                     }
                 } while (strchr(email, '@') == NULL);
 
-                if (adduser(users, user_count, user.id, email, VIEWER)) {
-                    printf("%s now has viewer access.\n", email);
+                do {
+                    printf("Choose permission (1: Editor, 2: Viewer): ");
+                    if (scanf("%d", &PermissionChoice) != 1) {
+                        return;
+                    }
+
+                    if (PermissionChoice != EDITOR && PermissionChoice != VIEWER) {
+                        printf("Invalid choice. Try again.\n");
+                    }
+                } while (PermissionChoice != EDITOR && PermissionChoice != VIEWER);
+
+                Permission perm = (Permission)PermissionChoice;
+
+                if (adduser(users, user_count, MAX_USERS, user.id, email, perm) == 1) {
+                    printf("%s has permission: %s.\n", email, permissionName(perm));
                 } else {
                     printf("The user list is full.\n");
                 }
@@ -91,7 +110,11 @@ static void selecteduser(User user, User users[], int *user_count,
             case 0:
                 break;
             default:
-                printf("Choose 1 or 0.\n");
+                if (user.permission == OWNER || user.permission == EDITOR) {
+                    printf("Choose 1, 2 or 0.\n");
+                } else {
+                    printf("Choose 1 or 0.\n");
+                }
                 break;
         }
     } while (choice != 0);
@@ -99,11 +122,11 @@ static void selecteduser(User user, User users[], int *user_count,
 
 int main(void)
 {
-    User users[4] = {
+    User users[MAX_USERS] = {
         {1, "Mads.Lindegaard@outlook.com", OWNER, 0},
-        {2, "Tobias.Schultz@outlook.com", EDITOR, 0},
-        {3, "Emil.Stokholm@outlook.com", VIEWER, 0},
-        {4, "Dharshika.Christopher@outlook.com", EDITOR, 0}
+        {2, "Tobias.Schultz@outlook.com", EDITOR, 1},
+        {3, "Emil.Stokholm@outlook.com", VIEWER, 1},
+        {4, "Dharshika.Christopher@outlook.com", EDITOR, 1}
     };
     int user_count = 4;
 
@@ -117,18 +140,17 @@ int main(void)
         showusers(users, user_count);
 
         printf("Choose user ID (0 to exit): ");
-        scanf("%d", &choice);
+        if (scanf("%d", &choice) != 1) {
+            return 1;
+        }
 
-        if (choice != 0) 
+        if (choice != 0)
         {
             User user = getuser(users, user_count, choice);
 
             if (user.id == -1) {
-
                 printf("No user found with ID %d.\n", choice);
-
-            } else 
-            { 
+            } else {
                 selecteduser(user, users, &user_count, file);
             }
         }
