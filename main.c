@@ -1,6 +1,6 @@
 #include <stdio.h>
+#include <string.h>
 #include "structdata.h"
-
 
 static void userschoice(const User users[], int user_count, File file)
 {
@@ -10,8 +10,12 @@ static void userschoice(const User users[], int user_count, File file)
         printf("\nFile: %s\n", file.name);
         printf("1: Show file\n");
         printf("2: Show users with access and permissions\n");
+        printf("3: Show who granted access\n");
+        printf("0: Back\n");
         printf("Choice: ");
-        scanf("%d", &choice);
+        if (scanf("%d", &choice) != 1) {
+            return;
+        }
 
         switch (choice) 
         {
@@ -23,22 +27,30 @@ static void userschoice(const User users[], int user_count, File file)
             case 2:
                 showusers(users, user_count);
                 break;
+            case 3:
+                showpermissionlog(users, user_count);
+                break;
+            case 0:
+                break;
             default:
-                printf("Choose 1 or 2.\n");
+                printf("Choose 1, 2, 3 or 0.\n");
                 break;
         }
 
     } while (choice != 0);
 }
 
-static void selecteduser(User user, const User users[], int user_count,
+static void selecteduser(User user, User users[], int *user_count,
                          File file)
 {
     int choice;
 
     do {
-        printf("Selected user: %s\n", user.name);
+        printf("Selected user: %s\n", user.email);
         printf("1: Open the shared file\n");
+        if (user.permission == OWNER || user.permission == EDITOR) {
+            printf("2: Add a user with viewer access\n");
+        }
         printf("0: Back to user list\n");
         printf("Choice: ");
 
@@ -48,10 +60,34 @@ static void selecteduser(User user, const User users[], int user_count,
 
         switch (choice) {
             case 1:
-                userschoice(users, user_count, file);
+                userschoice(users, *user_count, file);
                 break;
-            case 2: 
-                // her skal adduser kaldet være
+            case 2:
+            {
+                if (user.permission != OWNER && user.permission != EDITOR) {
+                    printf("Only owners and editors can add users.\n");
+                    break;
+                }
+
+                char email[250];
+                do {
+                    printf("Enter email to add user: ");
+
+                    if (scanf("%s", email) != 1) {
+                        return;
+                    }
+                    if (strchr(email, '@') == NULL) { // strchr - fra string.h biblotek. Den søger efter et bestem tegn i en string/char.
+                        printf("Email must contain '@'. Try again.\n");
+                    }
+                } while (strchr(email, '@') == NULL);
+
+                if (adduser(users, user_count, user.id, email, VIEWER)) {
+                    printf("%s now has viewer access.\n", email);
+                } else {
+                    printf("The user list is full.\n");
+                }
+                break;
+            }
             case 0:
                 break;
             default:
@@ -61,20 +97,19 @@ static void selecteduser(User user, const User users[], int user_count,
     } while (choice != 0);
 }
 
-
 int main(void)
 {
-        User users[USERS_LENGTH] = {
-            {1,"Mads Lindegaard", "", OWNER},
-            {2, "Tobias Schultz", "", EDITOR},
-            {3, "Emil Stokholm", "", VIEWER},
-            {4, "Dharshika Christopher","", EDITOR}
-        };
-    const int user_count = 4;
+    User users[4] = {
+        {1, "Mads.Lindegaard@outlook.com", OWNER, 0},
+        {2, "Tobias.Schultz@outlook.com", EDITOR, 0},
+        {3, "Emil.Stokholm@outlook.com", VIEWER, 0},
+        {4, "Dharshika.Christopher@outlook.com", EDITOR, 0}
+    };
+    int user_count = 4;
 
     File file = {2, "future investments.xlsx", 1};
 
-    int choice = -1;
+    int choice;
 
     do {
         printf("\nUsers with access:\n");
@@ -94,7 +129,7 @@ int main(void)
 
             } else 
             { 
-                selecteduser(user, users, user_count, file);
+                selecteduser(user, users, &user_count, file);
             }
         }
     } while (choice != 0);

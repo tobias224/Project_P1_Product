@@ -1,7 +1,4 @@
-#ifndef STRUCTDATA_H
 #define STRUCTDATA_H
-
-#define USERS_LENGTH 10
 
 typedef enum {
     OWNER = 0,
@@ -11,10 +8,9 @@ typedef enum {
 
 typedef struct {
     int id;
-    char name[64];
-    char email[64];
+    char email[250];
     Permission permission;
-    //User permissionBy;
+    int granted_by_id;
 } User;
 
 typedef struct {
@@ -24,8 +20,11 @@ typedef struct {
 } File;
 
 void showusers(const User users[], int user_count);
+void showpermissionlog(const User users[], int user_count);
 User getuser(const User users[], int user_count, int user_id);
+int adduser(User users[], int *user_count, int granted_by_id,
+            const char email[], Permission permission);
 //void showfiles(const File files[], int count);
-void openfileinfo(const User users[], int user_count, 
-                  const File files[], int file_count);
-#endif
+// void openfileinfo(const User users[], int user_count, 
+//                   const File files[], int file_count);
+
