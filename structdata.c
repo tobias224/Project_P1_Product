@@ -180,7 +180,7 @@ void editing_user_time(User *user, const User *owner, time_t time_seconds) {
     printf("%c still has %lld seconds left.\n",
            user->user_name, (long long)(user->user_timestamp - now));
   } else {
-    printf("Your document time session is expired. Contact resource owner to extend your timestamp (%s).\n",
+    printf("Your document time session is expired. Contact resource owner to extend your timestamp (%d).\n",
            user->user_name);
     user->user_timestamp = 0;
     admin_timer_button(user, owner, DAY_SECONDS);
