@@ -27,14 +27,10 @@ void showusers(const User users[], int user_count)
 void showpermissionlog(const User users[], int user_count)
 {
     for (int i = 0; i < user_count; i++) {
-        User grantedby = getuser(users, user_count, users[i].granted_by_id);
-
-        if (grantedby.id != -1) {
-            printf("%s ID %d received %s access from %s (ID %d).\n",
-                   users[i].email, users[i].id,
-                   permissionName(users[i].permission),
-                   grantedby.email, grantedby.id);
-        }
+        printf("%d: %s: %s, granted by user ID %d\n",
+               users[i].id, users[i].email,
+               permissionName(users[i].permission),
+               users[i].granted_by_id);
     }
 }
 

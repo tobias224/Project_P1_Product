@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "structdata.h"
-static void userschoice(const User users[], int user_count, File file)
+static void userschoice(const User users[], int user_count, File file,
+                        int is_owner)
 {
     int choice;
     do
@@ -8,7 +9,9 @@ static void userschoice(const User users[], int user_count, File file)
         printf("\nFile: %s\n", file.name);
         printf("1: Show file\n");
         printf("2: Show users with access and permissions\n");
-        printf("3: Show who granted access\n");
+        if (is_owner) {
+            printf("3: Show who granted access\n");
+        }
         printf("0: Back\n");
         printf("Choice: ");
 
@@ -27,7 +30,11 @@ static void userschoice(const User users[], int user_count, File file)
                 showusers(users, user_count);
                 break;
             case 3:
-                showpermissionlog(users, user_count);
+                if (is_owner) {
+                    showpermissionlog(users, user_count);
+                } else {
+                    printf("Only the owner can view this list.\n");
+                }
                 break;
             case 0:
                 break;
@@ -63,7 +70,8 @@ static void selecteduser(User user, User users[], int *user_count,
 
         switch (choice) {
             case 1:
-                userschoice(users, *user_count, file);
+                userschoice(users, *user_count, file,
+                            user.permission == OWNER);
                 break;
             case 2:
             {
