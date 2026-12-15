@@ -93,7 +93,7 @@ static void selecteduser(User user, User users[], int *user_count,
 
                 Permission perm = (Permission)PermissionChoice;
 
-                if (adduser(users, user_count, MAX_USERS, user.id, email, perm) == 1) {
+                if (adduser(users, user_count, user.id, email, perm) == 1) {
                     printf("%s has permission: %s.\n", email, permissionName(perm));
                 } else {
                     printf("The user list is full.\n");
