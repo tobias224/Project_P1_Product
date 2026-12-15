@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <string.h>
 #include "structdata.h"
 static void userschoice(const User users[], int user_count, File file)
 {
@@ -69,23 +68,17 @@ static void selecteduser(User user, User users[], int *user_count,
             case 2:
             {
                 if (user.permission != OWNER && user.permission != EDITOR) {
-                    printf("Only owners and editors can add users.\n");
+                    printf("you not allowed to add a user.\n");
                     break;
                 }
 
                 char email[250];
                 int PermissionChoice;
 
-                do {
-                    printf("Enter email to add user: ");
-                    if (scanf("%249s", email) != 1) {
-                        return;
-                    }
-
-                    if (strchr(email, '@') == NULL) {
-                        printf("Email must contain '@'. Try again.\n");
-                    }
-                } while (strchr(email, '@') == NULL);
+                printf("Enter email to add user: ");
+                if (scanf("%249s", email) != 1) {
+                    return;
+                }
 
                 do {
                     printf("Choose permission (1: Editor, 2: Viewer): ");

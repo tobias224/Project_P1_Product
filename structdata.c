@@ -78,8 +78,7 @@ int adduser(User users[], int *user_count, int max_users, int granted_by_id,
 
     User new_user;
     new_user.id = new_id;
-    strncpy(new_user.email, email, sizeof(new_user.email) - 1);
-    new_user.email[sizeof(new_user.email) - 1] = '\0';
+    snprintf(new_user.email, sizeof(new_user.email), "%s", email);
     new_user.permission = permission;
     new_user.granted_by_id = granted_by_id;
 
