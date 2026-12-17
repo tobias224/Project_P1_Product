@@ -1,0 +1,99 @@
+#include <stdio.h>
+#include "datatype.h"
+#include <time.h>
+#include <math.h>
+
+
+
+const char *permissionName(Permission permission)
+{
+    switch (permission) {
+        case OWNER:  return "OWNER";
+        case EDITOR: return "EDITOR";
+        case VIEWER: return "VIEWER";
+        case NONE:   return "NONE";
+    }
+}
+
+// show users
+void showusers(const User users[], int user_count)
+{
+    for (int i = 0; i < user_count; i++) {
+        printf("%d: %s: %s\n", users[i].id, users[i].email,
+               permissionName(users[i].permission));
+    }
+}
+
+void showpermissionlog(const User users[], int user_count)
+{
+    for (int i = 0; i < user_count; i++) {
+        printf("%d: %s: %s, granted by user ID %d\n",
+               users[i].id, users[i].email,
+               permissionName(users[i].permission),
+               users[i].granted_by_id);
+    }
+}
+
+void showuser(const User users[], int user_count, int user_id)
+{
+    for (int i = 0; i < user_count; i++) {
+        if (users[i].id == user_id) {
+            printf("%s\n", users[i].email);
+            break;
+        }
+    }
+}
+
+User getuser(const User users[], int user_count, int user_id)
+{
+    for (int i = 0; i < user_count; i++) {
+        if (users[i].id == user_id) {
+            return users[i];
+        }
+    }
+
+    User not_found = {.id = -1};
+    return not_found;
+}
+
+int adduser(User users[], int *user_count, int granted_by_id,
+            const char email[], Permission permission)
+{
+    if (*user_count >= MAX_USERS) {
+        return 0;
+    }
+
+    int new_id = 1;
+
+    for (int i = 0; i < *user_count; i++) {
+        if (users[i].id >= new_id) {
+            new_id = users[i].id + 1;
+        }
+    }
+
+    User new_user;
+    new_user.id = new_id;
+    snprintf(new_user.email, sizeof(new_user.email), "%s", email);
+    new_user.permission = permission;
+    new_user.granted_by_id = granted_by_id;
+
+    users[*user_count] = new_user;
+
+    (*user_count)++; // den skal være i parentes fordi ellers tæler den af adressen og så bugger den
+
+    return 1;
+}
+
+int Ownerchangepermission(User users[], int user_count, int user_id,
+                          Permission permission, int granted_by_id)
+{
+    for (int i = 0; i < user_count; i++) {
+        if (users[i].id == user_id) {
+            users[i].permission = permission;
+            users[i].granted_by_id = granted_by_id;
+            showuser(users, user_count, user_id);
+            return 1;
+        }
+    }
+    return 0;
+}
