@@ -1,22 +1,33 @@
 #include <stdio.h>
-#include "structdata.h"
-static void userschoice(const User users[], int user_count, File file,
-                        int is_owner)
+#include "datatype.h"
+
+static void userschoice(const User users[], int user_count, File file, int is_owner)
 {
     int choice;
     do
     {
         printf("\nFile: %s\n", file.name);
         printf("1: Show file\n");
-        printf("2: Show users with access and permissions\n");
-        if (is_owner) {
-            printf("3: Show who granted access\n");
-        }
-        printf("0: Back\n");
-        printf("Choice: ");
+        printf("2: Show users with access and permissions to file\n");
 
-        if (scanf("%d", &choice) != 1) {
-            return;
+        if (is_owner) 
+        {
+            printf("3: Show user log\n");
+        }
+
+        printf("0: Back\n");
+        printf("Your Choice: ");
+        
+        if (scanf("%d", &choice) != 1)
+        {   
+        printf("Invalid input. Please enter a number.\n");
+        return;
+        }
+
+        if (choice < 0 || choice > 3)
+        {
+            printf("Invalid choice. Choose between 0 and 3.\n");
+            continue;
         }
 
         switch (choice)
