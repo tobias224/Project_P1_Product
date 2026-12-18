@@ -1,9 +1,6 @@
 #include <stdio.h>
 #include "datatype.h"
-#include <time.h>
-#include <math.h>
-
-
+#include <string.h> // anvendes til tjek om user allerede eksister
 
 const char *permissionName(Permission permission)
 {
@@ -59,8 +56,15 @@ User getuser(const User users[], int user_count, int user_id)
 int adduser(User users[], int *user_count, int granted_by_id,
             const char email[], Permission permission)
 {
+    for (int i = 0; i < *user_count; i++) {
+        if (strcmp(users[i].email, email) == 0) // strcmp samligner begge værider op mod hinanden.
+        {
+            return 0;
+        }
+    }
+
     if (*user_count >= MAX_USERS) {
-        return 0;
+        return -1;
     }
 
     int new_id = 1;

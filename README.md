@@ -4,9 +4,9 @@
 Compile and run:
 
 ```sh
-gcc main.c structdata.c -o main
+gcc main.c users.c -o main
 
-run
 ./main
 ```
-du skal kompilere begge filer "gcc main.c structdata.c -o main"
+
+Users cannot be added again if their email already has access to the file.
