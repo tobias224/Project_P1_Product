@@ -76,7 +76,8 @@ static void selecteduser(User user, User users[], int *user_count,
         printf("Choice: ");
 
         if (scanf("%d", &choice) != 1) {
-            return;
+            printf("Invalid input. Please enter a number.\n");
+            return ;
         }
 
         switch (choice) {
@@ -157,6 +158,7 @@ int main(void)
 
         printf("Choose user ID (0 to exit): ");
         if (scanf("%d", &choice) != 1) {
+            printf("Invalid input. Please enter a number.\n");
             return 1;
         }
 

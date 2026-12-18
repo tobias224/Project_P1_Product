@@ -39,10 +39,10 @@ if(user->permission == OWNER) {
 
 
 // ----------Indsættes, når bruger skal se fil - Påvirker ikke OWNER
-int check_time_against_view(User *user,  time_t share_timestamp){
+int check_time_against_view(User *user,  time_t *share_timestamp){
     if(user == NULL || share_timestamp == NULL){
     printf("DEBUG: timestamp or user input missing");
-    return;
+    return 0;
 }
 if(user->permission != OWNER){
     time_t now = time(NULL);
