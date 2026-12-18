@@ -44,7 +44,7 @@ void showuser(const User users[], int user_count, int user_id)
     }
 }
 
-User getuser(const User users[], int user_count, int user_id)
+User getuserbyid(const User users[], int user_count, int user_id)
 {
     for (int i = 0; i < user_count; i++) {
         if (users[i].id == user_id) {
@@ -57,9 +57,14 @@ User getuser(const User users[], int user_count, int user_id)
 }
 
 int adduser(User users[], int *user_count, int granted_by_id,
-            const char email[], Permission permission)
+            const char email[], Permission permission, time_t share_duration)
 {
     if (*user_count >= MAX_USERS) {
+        return 0;
+    }
+
+    time_t now = time(NULL);
+    if (now == (time_t)-1) {
         return 0;
     }
 
@@ -76,6 +81,7 @@ int adduser(User users[], int *user_count, int granted_by_id,
     snprintf(new_user.email, sizeof(new_user.email), "%s", email);
     new_user.permission = permission;
     new_user.granted_by_id = granted_by_id;
+    new_user.share_timestamp = now + share_duration;
 
     users[*user_count] = new_user;
 

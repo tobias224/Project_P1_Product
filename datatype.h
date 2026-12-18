@@ -30,13 +30,13 @@ const char *permissionName(Permission permission);
 void showusers(const User users[], int user_count);
 void showpermissionlog(const User users[], int user_count);
 void showuser(const User users[], int user_count, int user_id);
-User getuser(const User users[], int user_count, int user_id);
+User getuserbyid(const User users[], int user_count, int user_id);
 int adduser(User users[], int *user_count, int granted_by_id,
-            const char email[], Permission permission);
+            const char email[], Permission permission, time_t share_duration);
 int Ownerchangepermission(User users[], int user_count, int user_id,
                           Permission permission, int granted_by_id);
-void editing_user_time(User *user, const User *owner, time_t time_seconds);
-void admin_timer_button(User *user, const User *owner, time_t extra_seconds);   
-void creating_time_stamp(User *user);               
+int check_time_against_view(const User *user);
+int extend_user_access(User users[], int user_count, int grantor_id,
+                       int target_id, time_t extra_seconds);
 
 #endif
