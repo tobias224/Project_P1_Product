@@ -32,22 +32,22 @@ time_t OWNER_create_share_timestamp(int timechoice)
 
 
 // ----------Indsættes, når bruger skal se fil - Påvirker ikke OWNER
-int check_time_against_view(User *user,  time_t *time_stamp){
-    if(user == NULL || time_stamp == NULL){
-    printf("DEBUG: timestamp or user input missing");
-    return 0;
-}
-if(user->permission != OWNER){
+int check_time_against_view(const User *user)
+{
+    if (user == NULL) {
+        printf("Missing user.\n");
+        return 0;
+    }
+
+    if (user->permission == OWNER) {
+        return 1;
+    }
+
     time_t now = time(NULL);
-        if (now >= user->time_stamp)
-        {
-            printf("You do not have access to this ressource. Contact OWNER or EDITOR of ressource");
-            return 0; 
-        } else if(now < user->time_stamp){
-            return 1;
-        }
-        
-} else if(user->permission == OWNER){
+    if (now == (time_t)-1 || now >= user->time_stamp) {
+        printf("You no longer have access. Contact the owner or editor.\n");
+        return 0;
+    }
+
     return 1;
 }
-} 

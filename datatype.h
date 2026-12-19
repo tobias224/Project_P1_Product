@@ -38,6 +38,7 @@ int Ownerchangepermission(User users[], int user_count, int user_id,
 time_t OWNER_create_share_timestamp(int timechoice);
 void editing_user_time(User *user, const User *owner, time_t time_seconds);
 void admin_timer_button(User *user, const User *owner, time_t extra_seconds);   
-void creating_time_stamp(User *user);               
+void creating_time_stamp(User *user);
+int check_time_against_view(const User *user);               
 
 #endif

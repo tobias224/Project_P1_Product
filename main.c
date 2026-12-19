@@ -204,11 +204,11 @@ int main(void)
 {
     User users[MAX_USERS] = {
         {1, "Mads.Lindegaard@outlook.com", OWNER, 0},
-        {2, "Tobias.Schultz@outlook.com", EDITOR, 1},
-        {3, "Emil.Stokholm@outlook.com", VIEWER, 1},
-        {4, "Dharshika.Christopher@outlook.com", VIEWER, 1}
+        // {2, "Tobias.Schultz@outlook.com", EDITOR, 1},
+        // {3, "Emil.Stokholm@outlook.com", VIEWER, 1},
+        // {4, "Dharshika.Christopher@outlook.com", VIEWER, 1}
     };
-    int user_count = 4;
+    int user_count = 1;
 
     File file = {2, "future investments.xlsx", 1};
 
@@ -231,7 +231,8 @@ int main(void)
 
             if (user.id == -1) {
                 printf("No user found with ID %d.\n", choice);
-            } else {
+            } 
+            else if (check_time_against_view(&user)) { 
                 selecteduser(user, users, &user_count, file);
             }
         }
