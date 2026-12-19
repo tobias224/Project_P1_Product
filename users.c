@@ -8,7 +8,6 @@ const char *permissionName(Permission permission)
         case OWNER:  return "OWNER";
         case EDITOR: return "EDITOR";
         case VIEWER: return "VIEWER";
-        case NONE:   return "NONE";
     }
 }
 
@@ -65,7 +64,7 @@ int adduser(User users[], int *user_count, int granted_by_id,
             const char email[], Permission permission, int time_choice)
 {
     for (int i = 0; i < *user_count; i++) {
-        if (strcmp(users[i].email, email) == 0) // strcmp samligner begge værider op mod hinanden.
+        if (strcmp(users[i].email, email) == 0)
         {
             return 0;
         }
@@ -97,7 +96,7 @@ int adduser(User users[], int *user_count, int granted_by_id,
 
     users[*user_count] = new_user;
 
-    (*user_count)++; // den skal være i parentes fordi ellers tæler den af adressen og så bugger den
+    (*user_count)++; 
 
     return 1;
 }
