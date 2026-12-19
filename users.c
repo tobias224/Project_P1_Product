@@ -24,10 +24,18 @@ void showusers(const User users[], int user_count)
 void showpermissionlog(const User users[], int user_count)
 {
     for (int i = 0; i < user_count; i++) {
-        printf("%d: %s: %s, granted by user ID %d\n",
+        printf("%d: %s: %s, granted by user ID %d",
                users[i].id, users[i].email,
                permissionName(users[i].permission),
                users[i].granted_by_id);
+
+        for (int j = 0; j < user_count; j++) {
+            if (users[j].id == users[i].granted_by_id) {
+                printf(" (%s)", users[j].email);
+                break;
+            }
+        }
+        printf("\n");
     }
 }
 
@@ -91,13 +99,41 @@ int adduser(User users[], int *user_count, int granted_by_id,
 int Ownerchangepermission(User users[], int user_count, int user_id,
                           Permission permission, int granted_by_id)
 {
+    int owner = 0;
+
+    for (int i = 0; i < user_count; i++) {
+        if (users[i].id == granted_by_id) {
+            if (users[i].permission != OWNER) {
+                printf("Only the owner can change user permissions.\n");
+                return 0;
+            }
+            owner = 1;
+            break;
+        }
+    }
+    if (!owner) {
+        printf("Only the owner can change user permissions.\n");
+        return 0;
+    }
+
+    if (permission != EDITOR && permission != VIEWER) {
+        printf("Invalid permission.\n");
+        return 0;
+    }
+
     for (int i = 0; i < user_count; i++) {
         if (users[i].id == user_id) {
+            if (users[i].permission == OWNER) {
+                printf("The owner's permission cannot be changed.\n");
+                return 0;
+            }
+
             users[i].permission = permission;
             users[i].granted_by_id = granted_by_id;
-            showuser(users, user_count, user_id);
             return 1;
         }
     }
+
+    printf("No user found with ID %d.\n", user_id);
     return 0;
 }

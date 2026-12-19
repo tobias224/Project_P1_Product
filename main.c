@@ -72,6 +72,11 @@ static void selecteduser(User user, User users[], int *user_count,
             printf("2: Add a user\n");
         }
 
+        if (user.permission == OWNER)
+        {
+            printf("3: Change a user's permission\n");
+        }
+
         printf("0: Back to user list\n");
         printf("Choice: ");
 
@@ -124,10 +129,48 @@ static void selecteduser(User user, User users[], int *user_count,
                 }
                 break;
             }
+            case 3:
+            {
+                if (user.permission != OWNER) {
+                    printf("Only the owner can change user permissions.\n");
+                    break;
+                }
+
+                int target_user_id;
+                int PermissionChoice;
+
+                printf("Enter the ID of the user to change: ");
+                if (scanf("%d", &target_user_id) != 1) {
+                    printf("Invalid input. Please enter a user ID.\n");
+                    return;
+                }
+
+                do {
+                    printf("Choose permission (1: Editor, 2: Viewer): ");
+                    if (scanf("%d", &PermissionChoice) != 1) {
+                        printf("Invalid input. Please enter a permission number.\n");
+                        return;
+                    }
+
+                    if (PermissionChoice != EDITOR && PermissionChoice != VIEWER) {
+                        printf("Invalid choice. Try again.\n");
+                    }
+                } while (PermissionChoice != EDITOR && PermissionChoice != VIEWER);
+
+                Permission permission = (Permission)PermissionChoice;
+                if (Ownerchangepermission(users, *user_count, target_user_id,
+                                          permission, user.id)) {
+                    printf("User ID %d permission changed to %s.\n",
+                           target_user_id, permissionName(permission));
+                }
+                break;
+            }
             case 0:
                 break;
             default:
-                if (user.permission == OWNER || user.permission == EDITOR) {
+                if (user.permission == OWNER) {
+                    printf("Choose 1, 2, 3 or 0.\n");
+                } else if (user.permission == EDITOR) {
                     printf("Choose 1, 2 or 0.\n");
                 } else {
                     printf("Choose 1 or 0.\n");
@@ -143,7 +186,7 @@ int main(void)
         {1, "Mads.Lindegaard@outlook.com", OWNER, 0},
         {2, "Tobias.Schultz@outlook.com", EDITOR, 1},
         {3, "Emil.Stokholm@outlook.com", VIEWER, 1},
-        {4, "Dharshika.Christopher@outlook.com", EDITOR, 1}
+        {4, "Dharshika.Christopher@outlook.com", VIEWER, 1}
     };
     int user_count = 4;
 
