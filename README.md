@@ -4,7 +4,7 @@
 Compile and run:
 
 ```sh
-gcc main.c users.c -o main
+gcc main.c users.c time_restriction.c -o main
 
 ./main
 ```

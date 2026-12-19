@@ -62,7 +62,7 @@ User getuser(const User users[], int user_count, int user_id)
 }
 
 int adduser(User users[], int *user_count, int granted_by_id,
-            const char email[], Permission permission)
+            const char email[], Permission permission, int time_choice)
 {
     for (int i = 0; i < *user_count; i++) {
         if (strcmp(users[i].email, email) == 0) // strcmp samligner begge værider op mod hinanden.
@@ -73,6 +73,11 @@ int adduser(User users[], int *user_count, int granted_by_id,
 
     if (*user_count >= MAX_USERS) {
         return -1;
+    }
+
+    time_t time_stamp = OWNER_create_share_timestamp(time_choice);
+    if (time_stamp == (time_t)-1) {
+        printf("Could not create the share expiration time.\n");
     }
 
     int new_id = 1;
@@ -88,6 +93,7 @@ int adduser(User users[], int *user_count, int granted_by_id,
     snprintf(new_user.email, sizeof(new_user.email), "%s", email);
     new_user.permission = permission;
     new_user.granted_by_id = granted_by_id;
+    new_user.time_stamp = time_stamp;
 
     users[*user_count] = new_user;
 
