@@ -75,7 +75,7 @@ int adduser(User users[], int *user_count, int granted_by_id,
         return -1;
     }
 
-    time_t time_stamp = OWNER_create_share_timestamp(time_choice);
+    time_t time_stamp = createtimestamp(time_choice);
     if (time_stamp == (time_t)-1) {
         printf("Could not create the share expiration time.\n");
     }

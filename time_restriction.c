@@ -5,7 +5,7 @@
 
 const time_t day_seconds = 86400;
 
-time_t OWNER_create_share_timestamp(int timechoice)
+time_t createtimestamp(int timechoice)
 {
     if (timechoice == 0) {
         return 0;
@@ -32,7 +32,7 @@ time_t OWNER_create_share_timestamp(int timechoice)
 
 
 // ----------Indsættes, når bruger skal se fil - Påvirker ikke OWNER
-int check_time_against_view(const User *user)
+int checktimestamp(const User *user)
 {
     if (user == NULL) {
         printf("Missing user.\n");

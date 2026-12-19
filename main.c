@@ -180,7 +180,7 @@ static void selecteduser(User user, User users[], int *user_count,
                 Permission permission = (Permission)PermissionChoice;
                 if (Ownerchangepermission(users, *user_count, target_user_id,
                                           permission, user.id)) {
-                    printf("User ID %d permission changed to %s.\n",
+                    printf("Uschecktimestamper ID %d permission changed to %s.\n",
                            target_user_id, permissionName(permission));
                 }
                 break;
@@ -232,7 +232,7 @@ int main(void)
             if (user.id == -1) {
                 printf("No user found with ID %d.\n", choice);
             } 
-            else if (check_time_against_view(&user)) { 
+            else if (checktimestamp(&user)) { 
                 selecteduser(user, users, &user_count, file);
             }
         }
