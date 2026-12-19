@@ -117,14 +117,34 @@ static void selecteduser(User user, User users[], int *user_count,
                 } while (PermissionChoice != EDITOR && PermissionChoice != VIEWER);
 
                 Permission perm = (Permission)PermissionChoice;
+                int time_choice;
+                do {
+                    printf("Choose access duration:\n");
+                    printf("1: 24 Hours\n");
+                    printf("2: 2 Days\n");
+                    printf("3: 3 Days\n");
+                    printf("4: 20 seconds - TEST\n");
+                    printf("Choice: ");
 
-                int result = adduser(users, user_count, user.id, email, perm);
+                    if (scanf("%d", &time_choice) != 1) 
+                    {
+                        printf("Invalid input. Please enter a number.\n");
+                        return;
+                    }
 
-                if (result == 1) {
+                    if (time_choice < 0 || time_choice > 4) {
+                        printf("Invalid choice. Try again.\n");
+                    }
+                } while (time_choice < 0 || time_choice > 4);
+
+                int add_user = adduser(users, user_count, user.id, email, perm,
+                                     time_choice);
+
+                if (add_user == 1) {
                     printf("%s has permission: %s.\n", email, permissionName(perm));
-                } else if (result == 0) {
+                } else if (add_user == 0) {
                     printf("%s already has access to this file.\n", email);
-                } else {
+                } else if (add_user == -1) {
                     printf("The user list is full.\n");
                 }
                 break;
@@ -184,11 +204,11 @@ int main(void)
 {
     User users[MAX_USERS] = {
         {1, "Mads.Lindegaard@outlook.com", OWNER, 0},
-        {2, "Tobias.Schultz@outlook.com", EDITOR, 1},
-        {3, "Emil.Stokholm@outlook.com", VIEWER, 1},
-        {4, "Dharshika.Christopher@outlook.com", VIEWER, 1}
+        // {2, "Tobias.Schultz@outlook.com", EDITOR, 1},
+        // {3, "Emil.Stokholm@outlook.com", VIEWER, 1},
+        // {4, "Dharshika.Christopher@outlook.com", VIEWER, 1}
     };
-    int user_count = 4;
+    int user_count = 1;
 
     File file = {2, "future investments.xlsx", 1};
 
@@ -211,7 +231,8 @@ int main(void)
 
             if (user.id == -1) {
                 printf("No user found with ID %d.\n", choice);
-            } else {
+            } 
+            else if (check_time_against_view(&user)) { 
                 selecteduser(user, users, &user_count, file);
             }
         }
