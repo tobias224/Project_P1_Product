@@ -97,7 +97,7 @@ int adduser(User users[], int *user_count, int granted_by_id,
 
     users[*user_count] = new_user;
 
-    (*user_count)++; // den skal være i parentes fordi ellers tæler den af adressen og så bugger den
+    (*user_count)++;
 
     return 1;
 }
