@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include "datatype.h"
-#include <string.h> // anvendes til tjek om user allerede eksister
+#include <string.h>
 
 const char *permissionName(Permission permission)
 {
@@ -11,7 +11,6 @@ const char *permissionName(Permission permission)
     }
 }
 
-// show users
 void showusers(const User users[], int user_count)
 {
     for (int i = 0; i < user_count; i++) {
@@ -64,7 +63,7 @@ int adduser(User users[], int *user_count, int granted_by_id,
             const char email[], Permission permission, int time_choice)
 {
     for (int i = 0; i < *user_count; i++) {
-        if (strcmp(users[i].email, email) == 0) // strcmp samligner begge værider op mod hinanden.
+        if (strcmp(users[i].email, email) == 0)
         {
             return 0;
         }

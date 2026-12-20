@@ -30,8 +30,6 @@ time_t OWNER_create_share_timestamp(int timechoice)
     }
 }
 
-
-// ----------Indsættes, når bruger skal se fil - Påvirker ikke OWNER
 int check_time_against_view(const User *user)
 {
     if (user == NULL) {
