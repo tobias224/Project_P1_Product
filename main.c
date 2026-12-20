@@ -60,6 +60,7 @@ static void userschoice(const User users[], int user_count, File file, int is_ow
 static void selecteduser(User user, User users[], int *user_count,
                          File file)
 {
+    
     int choice;
 
     do {
@@ -151,15 +152,15 @@ static void selecteduser(User user, User users[], int *user_count,
             }
             case 3:
             {
-                if (user.permission != OWNER) {
-                    printf("Only the owner can change user permissions.\n");
-                    break;
-                }
-
                 int target_user_id;
                 int PermissionChoice;
 
-                printf("Enter the ID of the user to change: ");
+                 if (user.permission != OWNER) {
+                printf("Only the owner can change user permissions.\n");
+                }
+
+                printf("Enter the ID of the user to change:\n ");
+                showusers(users, *user_count);
                 if (scanf("%d", &target_user_id) != 1) {
                     printf("Invalid input. Please enter a user ID.\n");
                     return;
@@ -177,11 +178,17 @@ static void selecteduser(User user, User users[], int *user_count,
                     }
                 } while (PermissionChoice != EDITOR && PermissionChoice != VIEWER);
 
-                Permission permission = (Permission)PermissionChoice;
-                if (Ownerchangepermission(users, *user_count, target_user_id,
-                                          permission, user.id)) {
+                Permission permission = PermissionChoice;
+               
+                int perm_changed = Ownerchangepermission(users, *user_count, target_user_id,
+                                          permission, user.id);
+                if (perm_changed == 1) {
                     printf("User ID %d permission changed to %s.\n",
                            target_user_id, permissionName(permission));
+                }
+                else
+                {
+                  printf("error");   
                 }
                 break;
             }
@@ -202,11 +209,9 @@ static void selecteduser(User user, User users[], int *user_count,
 
 int main(void)
 {
-    User users[MAX_USERS] = {
-        {1, "Mads.Lindegaard@outlook.com", OWNER, 0},
-        // {2, "Tobias.Schultz@outlook.com", EDITOR, 1},
-        // {3, "Emil.Stokholm@outlook.com", VIEWER, 1},
-        // {4, "Dharshika.Christopher@outlook.com", VIEWER, 1}
+    User users[MAX_USERS] = 
+    {
+        {1, "Mads.Lindegaard@outlook.com", OWNER, 0}
     };
     int user_count = 1;
 

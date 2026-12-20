@@ -105,23 +105,6 @@ int adduser(User users[], int *user_count, int granted_by_id,
 int Ownerchangepermission(User users[], int user_count, int user_id,
                           Permission permission, int granted_by_id)
 {
-    int owner = 0;
-
-    for (int i = 0; i < user_count; i++) {
-        if (users[i].id == granted_by_id) {
-            if (users[i].permission != OWNER) {
-                printf("Only the owner can change user permissions.\n");
-                return 0;
-            }
-            owner = 1;
-            break;
-        }
-    }
-    if (!owner) {
-        printf("Only the owner can change user permissions.\n");
-        return 0;
-    }
-
     if (permission != EDITOR && permission != VIEWER) {
         printf("Invalid permission.\n");
         return 0;
