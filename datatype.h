@@ -9,7 +9,6 @@ typedef enum {
     OWNER = 0,
     EDITOR = 1,
     VIEWER = 2,
-    NONE = 3
 } Permission;
 
 typedef struct {

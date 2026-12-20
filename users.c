@@ -8,7 +8,6 @@ const char *permissionName(Permission permission)
         case OWNER:  return "OWNER";
         case EDITOR: return "EDITOR";
         case VIEWER: return "VIEWER";
-        case NONE:   return "NONE";
     }
 }
 
